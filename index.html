@@ -3,161 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Focusly | Do one thing well, then take a break</title>
-  <meta name="description" content="Focusly is a focus timer and daily goal tracker for students and developers.">
+  <title>Placement Desk | Know which campus drives you can sit for</title>
+  <meta name="description" content="Enter your branch, CGPA and backlogs and see which campus placement drives you are eligible for. A concept project by Gaurav Hudge.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
-    try { document.documentElement.dataset.theme = localStorage.getItem("focuslyTheme") || "light"; } catch (e) {}
+    try { document.documentElement.dataset.theme = localStorage.getItem("ghTheme") || "dark"; } catch (e) {}
   </script>
 </head>
 <body>
 
-  <header class="site-header" id="header">
-    <a class="brand" href="#top"><span class="logo"></span>Focusly</a>
+  <header class="site-header">
+    <a class="brand" href="#top"><span class="mark"></span>Placement Desk</a>
     <nav id="nav" class="nav">
-      <a href="#features">Features</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn small" href="#signup">Get early access</a>
+      <a href="#check">Eligibility</a>
+      <a href="#features">What's inside</a>
+      <a href="#resume">Resume check</a>
+      <a class="btn small primary" href="https://gauravhudge.github.io/synent-task3-loginpage-gaurav/">Student login</a>
     </nav>
-    <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">&#9680;</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch to light mode">&#9680;</button>
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
   </header>
 
   <main id="top">
 
-    <!-- HERO -->
+    <!-- HERO: the product is the first thing you touch -->
     <section class="hero">
-      <div class="hero-text">
-        <h1 class="rise" style="--i:0">Do one thing well. Then take a break.</h1>
-        <p class="lead rise" style="--i:1">Focusly is a timer and daily-goal tracker for students and developers who want to finish what they start.</p>
-        <div class="actions rise" style="--i:2">
-          <a class="btn" href="#signup">Get early access</a>
-          <a class="btn ghost" href="#features">See features</a>
-        </div>
-        <p class="hint rise" style="--i:3">The timer on this page is real. Press Start, or pick Demo 10s to see a session finish.</p>
-      </div>
+      <h1 class="rise" style="--i:0">Know which drives you can sit for, before the notice goes up.</h1>
+      <p class="lead rise" style="--i:1">Enter your branch, CGPA and backlogs. Placement Desk shows where you stand for each drive and exactly what is holding you back.</p>
 
-      <div class="timer rise" style="--i:2" aria-label="Focus timer demo">
-        <div class="modes" role="group" aria-label="Timer mode">
-          <button data-mode="focus" data-secs="1500" aria-pressed="true">Focus 25</button>
-          <button data-mode="short" data-secs="300" aria-pressed="false">Break 5</button>
-          <button data-mode="long" data-secs="900" aria-pressed="false">Long 15</button>
-          <button data-mode="demo" data-secs="10" aria-pressed="false">Demo 10s</button>
-        </div>
-        <div class="stepper">
-          <button id="minus" aria-label="Shorter focus session">&minus;</button>
-          <span>Focus length: <strong id="focusLen">25 min</strong></span>
-          <button id="plus" aria-label="Longer focus session">+</button>
-        </div>
-        <div class="ring">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <circle class="track" cx="100" cy="100" r="90"/>
-            <circle class="bar" id="bar" cx="100" cy="100" r="90"/>
-          </svg>
-          <p class="time" id="time" role="timer" aria-live="off">25:00</p>
-        </div>
-        <div class="controls">
-          <button class="btn" id="startBtn">Start</button>
-          <button class="btn ghost-dark" id="resetBtn">Reset</button>
-        </div>
-        <div class="goal-row">
-          <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <p>Daily goal: <strong id="sessions">0</strong> of 4 sessions</p>
-        </div>
-        <label class="sound"><input type="checkbox" id="sound"> Play a chime when a session ends</label>
-        <p class="msg" id="msg" role="status"></p>
-      </div>
-    </section>
-
-    <!-- FEATURES: pick one to preview it -->
-    <section id="features" class="section">
-      <h2>Built around how focus actually works</h2>
-      <div class="explorer" id="explorer">
-        <div class="ex-list" role="tablist" aria-label="Features">
-          <button class="ex-tab" role="tab" aria-selected="true" aria-controls="p0">
-            <strong>Timed sessions</strong>
-            <span>Work in 25-minute sessions with short and long breaks. Change the length to fit how you work.</span>
-          </button>
-          <button class="ex-tab" role="tab" aria-selected="false" aria-controls="p1">
-            <strong>Daily goals</strong>
-            <span>Pick how many sessions you want today and watch the dots fill as you finish them.</span>
-          </button>
-          <button class="ex-tab" role="tab" aria-selected="false" aria-controls="p2">
-            <strong>Streaks</strong>
-            <span>A simple week view of the days you showed up, so one good week turns into a habit.</span>
-          </button>
-          <button class="ex-tab" role="tab" aria-selected="false" aria-controls="p3">
-            <strong>Quiet reminders</strong>
-            <span>A gentle prompt when a session ends, with no loud sounds in the library or the office.</span>
-          </button>
-        </div>
-
-        <div class="preview">
-          <div class="panel active" id="p0" role="tabpanel">
-            <p class="pv-label">Today's plan</p>
-            <div class="plan">
-              <span style="flex:25">Focus 25</span><span class="brk" style="flex:5">5</span>
-              <span style="flex:25">Focus 25</span><span class="brk" style="flex:5">5</span>
-              <span style="flex:25">Focus 25</span><span class="brk long" style="flex:15">Long 15</span>
+      <div class="checker rise" style="--i:2" id="check">
+        <form class="inputs" id="checkForm" aria-label="Your details">
+          <div class="field">
+            <label for="branch">Branch</label>
+            <select id="branch">
+              <option>CSE</option><option>IT</option><option>ENTC</option>
+              <option>Electrical</option><option>Mechanical</option><option>Civil</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cgpa">CGPA <output id="cgpaOut" for="cgpa">7.0</output></label>
+            <input type="range" id="cgpa" min="4" max="10" step="0.1" value="7.0">
+          </div>
+          <div class="field">
+            <label for="backlogs">Active backlogs</label>
+            <div class="stepper">
+              <button type="button" id="blMinus" aria-label="One fewer backlog">&minus;</button>
+              <input type="number" id="backlogs" min="0" max="9" value="0" inputmode="numeric">
+              <button type="button" id="blPlus" aria-label="One more backlog">+</button>
             </div>
-            <p class="pv-note">Three sessions, two short breaks and one long break.</p>
           </div>
-          <div class="panel" id="p1" role="tabpanel">
-            <p class="pv-label">Daily goal</p>
-            <p class="pv-big">3 of 4 sessions</p>
-            <div class="goal"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-            <p class="pv-note">One more session to hit today's goal.</p>
+          <div class="field">
+            <label for="gradYear">Graduating in</label>
+            <select id="gradYear"><option>2026</option><option selected>2027</option><option>2028</option></select>
           </div>
-          <div class="panel" id="p2" role="tabpanel">
-            <p class="pv-label">This week</p>
-            <p class="pv-big">5 day streak</p>
-            <div class="week"><span class="on">M</span><span class="on">T</span><span class="on">W</span><span class="on">T</span><span class="on">F</span><span>S</span><span>S</span></div>
-            <p class="pv-note">Finish one session today to keep it going.</p>
-          </div>
-          <div class="panel" id="p3" role="tabpanel">
-            <p class="pv-label">Notification</p>
-            <div class="toast"><b>Focusly</b><p>Session complete. Take a 5 minute break.</p></div>
-            <p class="pv-note">Silent by default. Turn on a soft chime if you like.</p>
-          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <p class="summary" id="summary"></p>
+          <p class="unlock" id="unlock"></p>
+          <ul id="driveList"></ul>
+          <p class="sample">These five drives and their rules are sample data for the demo.</p>
         </div>
       </div>
     </section>
 
-    <!-- SIGN UP -->
-    <section id="signup" class="signup">
-      <div>
-        <h2>Get early access</h2>
-        <p>Join the list and we'll email you when Focusly opens.</p>
-      </div>
-      <form id="signupForm" novalidate>
-        <label for="email">Email address</label>
-        <div class="row">
-          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
-          <button class="btn" id="joinBtn" type="submit">Join the list</button>
-        </div>
-        <p id="formNote" role="status"></p>
-      </form>
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <h2><span class="hl">Everything around the drive, in one place</span></h2>
+      <ul class="feature-list">
+        <li>
+          <h3>Eligibility check</h3>
+          <p>See every drive you qualify for and the exact gap for the ones you don't, like "0.5 CGPA short".</p>
+          <a href="#check">You're using it</a>
+        </li>
+        <li>
+          <h3>Resume check</h3>
+          <p>Seven things recruiters look at first. Tick them off and your progress is saved on your device.</p>
+          <a href="#resume">Check my resume</a>
+        </li>
+        <li>
+          <h3>Prep planner</h3>
+          <p>A board for aptitude, coding rounds and interviews, with priorities and due dates.</p>
+          <a href="https://gauravhudge.github.io/synent-task5-todoapp-gaurav/">Open the planner</a>
+        </li>
+        <li>
+          <h3>Student login</h3>
+          <p>Sign in or create an account to keep your details and drive alerts together.</p>
+          <a href="https://gauravhudge.github.io/synent-task3-loginpage-gaurav/">Go to login</a>
+        </li>
+      </ul>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="section">
-      <h2>Questions</h2>
-      <div class="faq">
-        <details open>
-          <summary>Is the timer in the demo real?</summary>
-          <p>Yes, it runs in your browser. The 10-second demo mode is there so you can watch a session finish quickly.</p>
-        </details>
-        <details>
-          <summary>Do I need an account?</summary>
-          <p>Not for the demo. Your session count and theme are saved on your own device only.</p>
-        </details>
-        <details>
-          <summary>Who built this page?</summary>
-          <p>Gaurav Hudge, as Task 2 of the Synent Technologies Web Development Internship. Focusly is a demo product, not a real service.</p>
-        </details>
+    <!-- RESUME CHECK -->
+    <section id="resume" class="section">
+      <div class="resume-grid">
+        <div>
+          <h2><span class="hl">Is your resume ready?</span></h2>
+          <p class="intro">Most resumes are rejected in seconds. Work through these before you upload yours to the portal.</p>
+          <div class="meter"><i id="resumeBar"></i></div>
+          <p class="count" id="resumeCount" role="status"></p>
+        </div>
+        <ul class="checklist" id="checklist"></ul>
       </div>
     </section>
 
@@ -166,22 +115,21 @@
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="#top"><span class="logo"></span>Focusly</a>
-        <p>Focus better, one session at a time.</p>
+        <a class="brand" href="#top"><span class="mark"></span>Placement Desk</a>
+        <p>A concept project for a college community. It is not an official college service.</p>
       </div>
       <div>
-        <h4>Product</h4>
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-        <a href="#signup">Early access</a>
+        <h4>The set</h4>
+        <a href="https://gauravhudge.github.io/synent-task3-loginpage-gaurav/">Student login</a>
+        <a href="https://gauravhudge.github.io/synent-task5-todoapp-gaurav/">Prep planner</a>
       </div>
       <div>
-        <h4>Connect</h4>
+        <h4>Built by</h4>
+        <a href="https://gauravhudge.github.io/synent-task1-portfolio-gaurav/">Gaurav Hudge</a>
         <a href="https://github.com/gauravhudge" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/gauravhudge" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <p class="legal">&copy; <span id="year"></span> Focusly demo by Gaurav Hudge. Built with HTML, CSS and JavaScript.</p>
+    <p class="legal">&copy; <span id="year"></span> Made for the Synent Technologies Web Development Internship.</p>
   </footer>
 
   <script src="script.js"></script>
